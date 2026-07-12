@@ -4,10 +4,22 @@ import { motion, AnimatePresence } from 'motion/react'
 // Particle structure for the "drift wishes" confetti
 interface DriftBubble {
   id: number
-  x: number // starting horizontal percentage offset (-50px to 50px)
+  x: number // starting horizontal percentage offset
   size: number // size in pixels
   color: string
   duration: number
+}
+
+// Custom floating wish structure
+interface FloatingWish {
+  id: number
+  text: string
+  startY: string
+  endY: string
+  startX: string
+  endX: string
+  duration: number
+  rotation: number[]
 }
 
 // Predefined list of beautiful birthday wishes
@@ -44,9 +56,9 @@ export function Navbar({ onMakeWish }: { onMakeWish: () => void }) {
   return (
     <div className="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-5xl z-50 pointer-events-none">
       <nav className="pointer-events-auto bg-white/70 backdrop-blur-md rounded-full border border-black/10 py-3 px-6 flex justify-between items-center shadow-sm">
-        {/* Logo */}
+        {/* Logo changed to Hem. */}
         <a href="#" className="font-instrument text-[28px] tracking-tight text-[#1a1a1a] font-normal leading-none select-none hover:opacity-80 transition-opacity">
-          dot.
+          Hem.
         </a>
 
         {/* Links: Hidden on mobile, flex on desktop */}
@@ -82,15 +94,19 @@ export function Hero() {
   const [wishIndex, setWishIndex] = useState(0)
   const [isBottleOpen, setIsBottleOpen] = useState(false)
   const [bubbles, setBubbles] = useState<DriftBubble[]>([])
+  
+  // Custom wish text input and list of active floating wishes
+  const [customWishText, setCustomWishText] = useState("")
+  const [floatingWishes, setFloatingWishes] = useState<FloatingWish[]>([])
 
   // Color palette for the rising bubble particles
   const bubbleColors = ["#FFF", "#DEF0FC", "#0871E7", "#FFE6A7", "#FFB3C1", "#C084FC"]
 
   // Trigger floating bubble/star animation
   const spawnBubbles = () => {
-    const newBubbles: DriftBubble[] = Array.from({ length: 18 }).map((_, i) => ({
-      id: Date.now() + i,
-      x: (Math.random() - 0.5) * 160, // offset left and right
+    const newBubbles: DriftBubble[] = Array.from({ length: 22 }).map((_, i) => ({
+      id: Date.now() + i + Math.random(),
+      x: (Math.random() - 0.5) * 180, // offset left and right
       size: Math.random() * 12 + 6, // 6px to 18px
       color: bubbleColors[Math.floor(Math.random() * bubbleColors.length)],
       duration: Math.random() * 1.5 + 1.2 // 1.2s to 2.7s
@@ -99,7 +115,7 @@ export function Hero() {
 
     // Cleanup old bubbles after animation finishes
     setTimeout(() => {
-      setBubbles((prev) => prev.slice(18))
+      setBubbles((prev) => prev.filter(b => !newBubbles.includes(b)))
     }, 3000)
   }
 
@@ -116,19 +132,70 @@ export function Hero() {
     spawnBubbles()
   }
 
+  const handleCastCustomWish = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!customWishText.trim()) return
+
+    const newWish: FloatingWish = {
+      id: Date.now() + Math.random(),
+      text: customWishText,
+      startY: `${Math.random() * 20 + 80}vh`, // Starts in lower portion
+      endY: `-20vh`, // Floats up off screen
+      startX: `${Math.random() * 20 + 5}vw`, // Left starting point
+      endX: `${Math.random() * 30 + 65}vw`, // Right exit point
+      duration: Math.random() * 6 + 7, // 7 to 13 seconds
+      rotation: [0, Math.random() * 15, -Math.random() * 15, Math.random() * 10]
+    }
+
+    setFloatingWishes((prev) => [...prev, newWish])
+    setCustomWishText("")
+    spawnBubbles()
+
+    // Cleanup custom wish after it floats off screen
+    setTimeout(() => {
+      setFloatingWishes((prev) => prev.filter((w) => w.id !== newWish.id))
+    }, 14000)
+  }
+
   return (
     <div className="relative w-full min-h-screen bg-[#F3F4ED] pt-28 pb-16 flex flex-col items-center justify-center overflow-hidden">
-      {/* Video Background - retain exact waves coming video */}
+      {/* Video Background - Changed to phone-free ocean waves */}
       <video
         autoPlay
         loop
         muted
         playsInline
         className="absolute inset-0 w-full h-full object-cover z-0"
-        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260427_054418_a6d194f0-ac86-4df9-abe5-ded73e596d7c.mp4"
+        src="https://vjs.zencdn.net/v/oceans.mp4"
       />
       {/* Overlaid tint div */}
       <div className="absolute inset-0 bg-white/10 z-10 pointer-events-none" />
+
+      {/* Custom Floating Wishes Render */}
+      <div className="absolute inset-0 pointer-events-none z-30 overflow-hidden">
+        <AnimatePresence>
+          {floatingWishes.map((wish) => (
+            <motion.div
+              key={wish.id}
+              className="absolute bg-white/20 backdrop-blur-md border border-white/30 text-white font-sans text-[12px] sm:text-[13px] py-2.5 px-4 rounded-2xl shadow-lg max-w-[180px] sm:max-w-[220px] break-words text-center flex items-center justify-center pointer-events-none select-none"
+              initial={{ opacity: 0, y: wish.startY, x: wish.startX, scale: 0.85 }}
+              animate={{
+                opacity: [0, 1, 1, 0],
+                y: [wish.startY, "40vh", "10vh", wish.endY],
+                x: [wish.startX, "35vw", "55vw", wish.endX],
+                rotate: wish.rotation
+              }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: wish.duration, ease: "easeInOut" }}
+            >
+              <div className="flex flex-col items-center gap-1">
+                <span>🍾</span>
+                <span>{wish.text}</span>
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
 
       {/* Hero Content Container */}
       <div className="relative z-20 pointer-events-none text-center px-4 max-w-5xl flex flex-col items-center justify-center">
@@ -153,7 +220,7 @@ export function Hero() {
         </motion.p>
 
         {/* Interactive Message in a Bottle / Wish Display (glassmorphic scroll style) */}
-        <div id="wishes" className="pointer-events-auto relative mb-12 min-h-[140px] flex items-center justify-center">
+        <div id="wishes" className="pointer-events-auto relative mb-12 min-h-[160px] flex flex-col items-center justify-center">
           <AnimatePresence mode="wait">
             {!isBottleOpen ? (
               <motion.button
@@ -197,6 +264,30 @@ export function Hero() {
               </motion.div>
             )}
           </AnimatePresence>
+
+          {/* Custom Wish Entry Form */}
+          <motion.form
+            onSubmit={handleCastCustomWish}
+            className="mt-6 flex flex-col sm:flex-row gap-2 max-w-sm w-full"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.6 }}
+          >
+            <input
+              type="text"
+              placeholder="Type your own wish to drift..."
+              value={customWishText}
+              onChange={(e) => setCustomWishText(e.target.value)}
+              maxLength={60}
+              className="w-full font-sans text-black px-4 py-2 rounded-full border border-black/15 bg-white/80 focus:outline-none focus:ring-2 focus:ring-[#0871E7] text-[13px]"
+            />
+            <button
+              type="submit"
+              className="bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/25 font-sans text-[13px] font-semibold py-2 px-5 rounded-full cursor-pointer transition-all whitespace-nowrap active:scale-95"
+            >
+              🌊 Drift Wish
+            </button>
+          </motion.form>
 
           {/* Drifting bubble particles */}
           <div className="absolute inset-0 pointer-events-none overflow-visible flex items-center justify-center">
