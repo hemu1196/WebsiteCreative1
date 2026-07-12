@@ -1,32 +1,49 @@
-# React + TypeScript + Vite
+# Hem. — Beach-Themed Birthday Greeting Page 🌊🎂
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An interactive, premium, beach-themed birthday greeting web application built with **React 19**, **Tailwind CSS v4**, and **motion/react**.
 
-Currently, two official plugins are available:
+The website features a phone-free looping background video of relaxing ocean waves crashing onto shore, layered with custom wishing and floating blessing elements.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Features ✨
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Branded Navigation Header**: Clean, glassmorphic floating header showcasing the **Hem.** brand logo and links.
+- **Interactive Message in a Bottle**: Open the bottle to reveal a cycling selection of warm, ocean-inspired birthday wishes.
+- **Drift a Wish**: Enter your own custom wishes in the input box. Submitting a wish spawns a custom scroll card that bobs, rotates, and drifts diagonally across the waves.
+- **Rising Sea-Foam Particles**: Casting or opening a wish triggers a particle burst of 22 rising bubbles that drift and fade away.
+- **Floating Blessings**: Four glassmorphic cards (Joy 🌟, Success 🍀, Health 🩺, Serenity 🌊) bob up and down independently at offset frequencies to mimic floating on the tides.
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Tech Stack 🛠️
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+- **Core**: React 19, TypeScript
+- **Styling**: Tailwind CSS v4 (utilizing the new CSS-first `@theme` variables)
+- **Animations**: `motion/react` (Framer Motion v12)
+- **Bundler**: Vite
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## Local Development 🚀
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/hemu1196/WebsiteCreative1.git
+   cd WebsiteCreative1
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Build for production**:
+   ```bash
+   npm run build
+   ```
