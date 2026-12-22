@@ -1,49 +1,44 @@
-# Hem. — Beach-Themed Birthday Greeting Page 🌊🎂
+# Hem. — Interactive Beach-Themed Greeting Page
 
-An interactive, premium, beach-themed birthday greeting web application built with **React 19**, **Tailwind CSS v4**, and **motion/react**.
+A personal creative frontend experiment built with **React 19**, **TypeScript**, **Tailwind CSS v4**, and **`motion/react`** featuring ocean wave visuals and interactive floating wish animations.
 
-The website features a phone-free looping background video of relaxing ocean waves crashing onto shore, layered with custom wishing and floating blessing elements.
-
----
-
-## Features ✨
-
-- **Branded Navigation Header**: Clean, glassmorphic floating header showcasing the **Hem.** brand logo and links.
-- **Interactive Message in a Bottle**: Open the bottle to reveal a cycling selection of warm, ocean-inspired birthday wishes.
-- **Drift a Wish**: Enter your own custom wishes in the input box. Submitting a wish spawns a custom scroll card that bobs, rotates, and drifts diagonally across the waves.
-- **Rising Sea-Foam Particles**: Casting or opening a wish triggers a particle burst of 22 rising bubbles that drift and fade away.
-- **Floating Blessings**: Four glassmorphic cards (Joy 🌟, Success 🍀, Health 🩺, Serenity 🌊) bob up and down independently at offset frequencies to mimic floating on the tides.
+**Links:** [Live Demo](https://website-creative1.vercel.app) · [Source Code](https://github.com/hemu1196/WebsiteCreative1)
 
 ---
 
-## Tech Stack 🛠️
+## Features
 
-- **Core**: React 19, TypeScript
-- **Styling**: Tailwind CSS v4 (utilizing the new CSS-first `@theme` variables)
-- **Animations**: `motion/react` (Framer Motion v12)
-- **Bundler**: Vite
+- Glassmorphic floating navigation header
+- Interactive **Message in a Bottle** cycling through ocean-themed wishes
+- Custom **Drift a Wish** cards with drifting/rotating animation
+- Rising bubble particle burst effect on interaction
+- Independently bobbing blessing cards
 
----
+## Tech Stack
 
-## Local Development 🚀
+| Layer | Technology | Purpose |
+|---|---|---|
+| Framework | React 19, TypeScript, Vite | Component UI and bundling |
+| Styling | Tailwind CSS v4 | Utility styling and CSS-first `@theme` tokens |
+| Motion | `motion/react` | Interactive transitions and looping float effects |
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/hemu1196/WebsiteCreative1.git
-   cd WebsiteCreative1
-   ```
+## Getting Started
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/hemu1196/WebsiteCreative1.git
+cd WebsiteCreative1
+npm install
+npm run dev
+```
+Build for production:
+```bash
+npm run build
+```
 
-3. **Start the development server**:
-   ```bash
-   npm run dev
-   ```
+## Author
 
-4. **Build for production**:
-   ```bash
-   npm run build
-   ```
+**Hemachandra Pinjala** ([@hemu1196](https://github.com/hemu1196))
+
+## License
+
+No license file is currently included in this repository. All rights remain reserved by the author unless a license is explicitly added.
